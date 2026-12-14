@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>kalkyu.com Embeddable Widget Demo</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: #faf8f5;
+        color: #1c1917;
+      }
+      .wrap {
+        max-width: 820px;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 26px;
+        margin-bottom: 6px;
+      }
+      p.lead {
+        color: #57534e;
+        margin-top: 0;
+        margin-bottom: 24px;
+      }
+      iframe {
+        width: 100%;
+        border: 1px solid #e7e5e4;
+        border-radius: 16px;
+        display: block;
+      }
+      .credit {
+        font-size: 12px;
+        margin-top: 8px;
+        color: #57534e;
+      }
+      .credit a {
+        color: #0f766e;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>kalkyu.com Embeddable Calculator Demo</h1>
+      <p class="lead">
+        Live auto-resizing embed of the USD to PHP True Remittance Net-Peso Calculator, pre-loaded
+        with an $810 (~₱50,000) padala at ₱62.00/USD.
+      </p>
+
+      <iframe
+        src="https://kalkyu.com/embed/usd-to-php-remittance?usd=810&rate=62&freq=12"
+        data-kalkyu-embed="usd-to-php-remittance"
+        title="USD to PHP True Remittance Net-Peso Calculator | kalkyu.com"
+        height="1360"
+        loading="lazy"
+      ></iframe>
+
+      <p class="credit">
+        Powered by
+        <a href="https://kalkyu.com/calculators/usd-to-php-remittance" target="_blank" rel="noopener">
+          kalkyu.com
+        </a>
+        ·
+        <a href="https://kalkyu.com" target="_blank" rel="noopener">Browse all free PH calculators</a>
+      </p>
+    </main>
+
+    <script>
+      window.addEventListener('message', function (event) {
+        if (event.origin !== 'https://kalkyu.com') return;
+        var data = event.data;
+        if (!data || data.type !== 'kalkyu-embed-resize' || !data.slug || !data.height) return;
+        var iframe = document.querySelector('iframe[data-kalkyu-embed="' + data.slug + '"]');
+        if (iframe && typeof data.height === 'number' && data.height > 200 && data.height < 4000) {
+          iframe.style.height = Math.ceil(data.height) + 'px';
+        }
+      });
+    </script>
+  </body>
+</html>
